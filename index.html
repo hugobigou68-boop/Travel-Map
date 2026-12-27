@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Ma Carte de Voyage</title>
+  <meta name="theme-color" content="#1e293b" />
+  <link rel="manifest" href="manifest.json" />
+  <!-- Leaflet CSS -->
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header class="app-header">
+    <h1>🌍 Ma Carte de Voyage</h1>
+    <div class="legend">
+      <span class="badge lived">● J'y vis</span>
+      <span class="badge visited">● Visité</span>
+      <span class="badge wishlist">● À visiter</span>
+    </div>
+  </header>
+
+  <main id="map"></main>
+
+  <!-- Modal / Fiche pays ou ville -->
+  <div id="info-modal" class="modal hidden">
+    <div class="modal-content">
+      <button id="close-modal" class="close-btn" aria-label="Fermer">&times;</button>
+      <span id="modal-type" class="modal-tag">Pays</span>
+      <h2 id="modal-title">Nom du lieu</h2>
+
+      <div class="status-buttons">
+        <button class="status-btn" data-status="lived">🏠 J'y vis</button>
+        <button class="status-btn" data-status="visited">✅ Visité</button>
+        <button class="status-btn" data-status="wishlist">⭐ À visiter</button>
+        <button class="status-btn clear-btn" data-status="none">Effacer</button>
+      </div>
+
+      <!-- Section Photos (visible uniquement si "Visité") -->
+      <div id="photos-section" class="photos-section hidden">
+        <h3>📸 Mes photos de vacances</h3>
+        <label class="upload-label">
+          + Ajouter une photo
+          <input type="file" id="photo-input" accept="image/*" multiple hidden />
+        </label>
+        <div id="photo-gallery" class="photo-gallery"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Visionneuse plein écran pour une photo -->
+  <div id="lightbox" class="modal hidden">
+    <div class="lightbox-content">
+      <button id="close-lightbox" class="close-btn">&times;</button>
+      <img id="lightbox-img" src="" alt="Photo de voyage" />
+    </div>
+  </div>
+
+  <!-- Leaflet JS -->
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
